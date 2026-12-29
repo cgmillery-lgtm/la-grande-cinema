@@ -35,6 +35,7 @@ body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:2rem auto;padding
 
 
 def get_db():
+    # On garde une connexion à la base pendant la page.
     if "db" not in g:
         g.db = sqlite3.connect(DATABASE_PATH, timeout=10)
         g.db.row_factory = sqlite3.Row
@@ -50,6 +51,7 @@ def close_db(_error=None):
 
 
 def init_db():
+    # SQLite crée les tables si elles n'existent pas.
     DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(DATABASE_PATH)
     db.executescript("""
@@ -125,6 +127,7 @@ def csrf_value():
 
 @app.before_request
 def check_csrf():
+    # Ce code vérifie que le formulaire vient bien de notre site.
     if request.method == "POST" and not request.is_json:
         token = request.form.get("csrf", "")
         if not session.get("csrf") or not secrets.compare_digest(token, session["csrf"]):
@@ -231,6 +234,7 @@ def screening_detail(screening_id):
 
 
 def make_reservation(user_id, screening_id, seat_ids):
+    # On bloque la base le temps de vérifier puis enregistrer les places.
     if not seat_ids or len(set(seat_ids)) != len(seat_ids):
         raise ValueError("Choisissez une ou plusieurs places distinctes.")
     db = get_db()
