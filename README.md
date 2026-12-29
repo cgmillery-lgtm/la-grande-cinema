@@ -27,6 +27,14 @@ La commande `init-demo` crée quelques films, salles, places et séances. `creat
 
 Pour un déploiement, définir `SECRET_KEY` avec une valeur secrète et `DATABASE_PATH` avec un chemin de base de données persistant. Le serveur intégré de Flask sert au développement ; un hébergement de production doit utiliser un serveur WSGI.
 
+## Tests et couverture
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m coverage run --source=app -m unittest discover -s tests -v
+python -m coverage report -m
+```
+
 ## Branches Git
 
 - `main` : version stable.

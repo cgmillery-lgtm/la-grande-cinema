@@ -1,4 +1,3 @@
-import json
 import os
 import secrets
 import sqlite3
@@ -237,7 +236,10 @@ def make_reservation(user_id, screening_id, seat_ids):
     db = get_db()
     db.execute("BEGIN IMMEDIATE")
     try:
-        screening = db.execute("SELECT * FROM screenings WHERE id=?", (screening_id,)).fetchone()
+        screening = db.execute(
+            "SELECT s.*,r.capacity FROM screenings s JOIN rooms r ON r.id=s.room_id WHERE s.id=?",
+            (screening_id,),
+        ).fetchone()
         if not screening:
             raise ValueError("Séance introuvable.")
         if screening["status"] != "scheduled" or datetime.fromisoformat(screening["starts_at"]) <= datetime.now().astimezone():
@@ -449,7 +451,10 @@ def api_screenings():
 @app.get("/api/seances/<int:screening_id>/places/")
 def api_places(screening_id):
     db = get_db()
-    screening = db.execute("SELECT room_id,capacity FROM screenings WHERE id=?", (screening_id,)).fetchone()
+    screening = db.execute(
+        "SELECT s.room_id,r.capacity FROM screenings s JOIN rooms r ON r.id=s.room_id WHERE s.id=?",
+        (screening_id,),
+    ).fetchone()
     if not screening:
         return jsonify(error="Séance introuvable."), 404
     seats = db.execute("""
