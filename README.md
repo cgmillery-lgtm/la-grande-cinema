@@ -1,24 +1,38 @@
 # La Grande Cinéma
 
-Application web de consultation des séances et de réservation de places pour le cinéma La Grande Cinéma.
+Prototype simple de réservation de places avec Python, Flask et SQLite.
 
-## Branches principales
+## Fonctions
 
-- `main` : versions stables et prêtes à être déployées.
-- `develop` : intégration des fonctionnalités avant stabilisation.
+- Consulter les films, les séances et les places disponibles.
+- Créer un compte et réserver une ou plusieurs places.
+- Voir ou annuler un billet numérique.
+- Administrer les séances et consulter le remplissage.
+- Consulter l’API et sa documentation Swagger.
 
-Les fonctionnalités et corrections sont développées dans des branches dédiées, puis intégrées à `develop` par merge request.
+## Démarrer
 
-## Convention de nommage des branches
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python app.py init-demo
+python app.py create-admin
+python app.py
+```
 
-Format : `<type>/<description-courte-en-minuscules>`.
+Ouvrir `http://127.0.0.1:5000`. La documentation de l’API est sur `/api/docs/`.
 
-| Préfixe | Usage | Exemple |
-| --- | --- | --- |
-| `feature/` | Nouvelle fonctionnalité | `feature/seat-reservation` |
-| `fix/` | Correction d'un bug | `fix/double-booking` |
-| `test/` | Ajout ou évolution de tests | `test/reservation-service` |
-| `docs/` | Documentation | `docs/api-reservation` |
-| `refactor/` | Réorganisation sans changement fonctionnel | `refactor/booking-service` |
+La commande `init-demo` crée quelques films, salles, places et séances. `create-admin` demande un identifiant et un mot de passe dans le terminal. Les places d’une salle doivent correspondre à sa capacité.
 
-Utiliser des mots anglais séparés par des tirets, sans espace ni accent. Les branches de travail partent de `develop` et sont proposées vers `develop` par merge request. Une version validée est ensuite intégrée à `main`.
+Pour un déploiement, définir `SECRET_KEY` avec une valeur secrète et `DATABASE_PATH` avec un chemin de base de données persistant. Le serveur intégré de Flask sert au développement ; un hébergement de production doit utiliser un serveur WSGI.
+
+## Branches Git
+
+- `main` : version stable.
+- `develop` : intégration.
+- `feature/nom-court` : nouvelle fonctionnalité.
+- `fix/nom-court` : correction.
+- `docs/nom-court` : documentation.
+
+Écrire les noms en minuscules, avec des tirets. Les branches de travail partent de `develop` et sont proposées vers `develop` par merge request.
